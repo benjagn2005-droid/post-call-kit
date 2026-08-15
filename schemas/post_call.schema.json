@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "post_call.schema.v1",
+  "title": "Post-call canonical extraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["relevant_information", "objections", "commitments", "tasks", "open_questions", "questions_and_answers"],
+  "properties": {
+    "relevant_information": { "type": "array", "items": { "$ref": "#/$defs/evidence_item" } },
+    "objections": { "type": "array", "items": { "$ref": "#/$defs/evidence_item" } },
+    "commitments": { "type": "array", "items": { "$ref": "#/$defs/action_item" } },
+    "tasks": { "type": "array", "items": { "$ref": "#/$defs/action_item" } },
+    "open_questions": { "type": "array", "items": { "$ref": "#/$defs/evidence_item" } },
+    "questions_and_answers": { "type": "array", "items": { "$ref": "#/$defs/question_answer" } }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["turn_id"],
+      "properties": {
+        "turn_id": { "type": "string" }
+      }
+    },
+    "evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status", "source"],
+      "properties": {
+        "value": { "type": "string" },
+        "status": { "type": "string", "enum": ["explicit", "needs_review"] },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "action_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status", "owner", "due_date", "source"],
+      "properties": {
+        "value": { "type": "string" },
+        "status": { "type": "string", "enum": ["explicit", "needs_review"] },
+        "owner": { "type": ["string", "null"] },
+        "due_date": { "type": ["string", "null"] },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "question_answer_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "answers"],
+      "properties": {
+        "question": { "$ref": "#/$defs/source" },
+        "answers": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+    "question_answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "answer_summary", "status", "source"],
+      "properties": {
+        "question": { "type": "string" },
+        "answer_summary": { "type": ["string", "null"] },
+        "status": { "type": "string", "enum": ["explicit", "needs_review"] },
+        "source": { "$ref": "#/$defs/question_answer_source" }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+outputs/*
+!outputs/.gitkeep
+outputs/private/
+evaluation/
+examples/*real_test*.md
+RECORDING_GUIDE.md
+*.key
+*.log
+dist/

@@ -1,0 +1,7 @@
+{
+  "language": "es",
+  "outputDir": "./outputs",
+  "includeSourceExcerpts": true,
+  "includeFollowUpDraft": true,
+  "includeProposalBrief": true
+}

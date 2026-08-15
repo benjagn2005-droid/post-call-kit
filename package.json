@@ -1,0 +1,27 @@
+{
+  "name": "post-call-kit",
+  "version": "1.0.0",
+  "description": "CLI local y auditable para convertir transcripciones en un paquete post-llamada estructurado.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "process": "tsx src/run.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/unit.test.ts",
+    "smoke": "tsx --test tests/smoke.test.ts",
+    "freeze:snapshot": "tsx scripts/freeze.ts snapshot",
+    "freeze:verify": "tsx scripts/freeze.ts verify"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "dotenv": "17.3.1",
+    "openai": "6.49.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "tsx": "4.23.0",
+    "typescript": "5.9.3"
+  }
+}
